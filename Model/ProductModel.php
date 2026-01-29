@@ -17,4 +17,28 @@ function getDisplayProducts() {
     return $conn->query($sql);
 }
 
+function getProductById($id) {
+    if ($id == null) return null;
+    $conn = getConnection();
+    $sql = "SELECT * FROM products WHERE id=$id";
+    return $conn->query($sql)->fetch_assoc();
+}
+
+function updateProduct($id, $name, $buy, $sell, $display) {
+    $conn = getConnection();
+    $sql = "UPDATE products SET
+            name='$name',
+            buying_price=$buy,
+            selling_price=$sell,
+            display='$display'
+            WHERE id=$id";
+    return $conn->query($sql);
+}
+
+function deleteProduct($id) {
+    $conn = getConnection();
+    $sql = "DELETE FROM products WHERE id=$id";
+    return $conn->query($sql);
+}
+
 ?>

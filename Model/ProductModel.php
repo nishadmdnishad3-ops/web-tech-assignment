@@ -41,4 +41,18 @@ function deleteProduct($id) {
     return $conn->query($sql);
 }
 
+function searchProducts($key) {
+    $conn = getConnection();
+    $sql = "SELECT *, (selling_price - buying_price) AS profit
+            FROM products
+            WHERE name LIKE '%$key%'";
+    return $conn->query($sql);
+}
+
+function getAllProducts() {
+    $conn = getConnection();
+    $sql = "SELECT *, (selling_price - buying_price) AS profit FROM products";
+    return $conn->query($sql);
+}
+
 ?>

@@ -8,3 +8,4 @@ function addProduct($name, $buy, $sell, $display) {
     $sql = "INSERT INTO products VALUES('', '$name', $buy, $sell, '$display')";
     return $conn->query($sql);
 }
+?>

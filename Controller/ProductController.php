@@ -17,3 +17,4 @@ if (isset($_POST['save'])) {
 
     echo "Product Added Successfully";
 }
+?>

@@ -8,4 +8,13 @@ function addProduct($name, $buy, $sell, $display) {
     $sql = "INSERT INTO products VALUES('', '$name', $buy, $sell, '$display')";
     return $conn->query($sql);
 }
+
+function getDisplayProducts() {
+    $conn = getConnection();
+    $sql = "SELECT *, (selling_price - buying_price) AS profit 
+            FROM products 
+            WHERE display='Yes'";
+    return $conn->query($sql);
+}
+
 ?>
